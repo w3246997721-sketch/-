@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Serif+SC:wght@300;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bronze-dark: #0F1210;
+  --color-bronze: #8B7355;
+  --color-bronze-light: #E0E7E1;
+  --color-patina: #2D4F44;
+  --color-ancient-gold: #C5A059;
+  --color-ancient-black: #0F1210;
+  --color-jade: #43B3AE;
+
+  --font-display: "Cinzel", serif;
+  --font-serif-sc: "Noto Serif SC", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ancient-black text-bronze-light font-serif-sc selection:bg-jade selection:text-white overflow-hidden;
+  }
+}
+
+@layer components {
+  .mask-bg {
+    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none z-0;
+    background: radial-gradient(circle, rgba(67, 179, 174, 0.1) 0%, rgba(15, 18, 16, 0) 70%);
+  }
+
+  .eye-decoration {
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    @apply bg-ancient-gold;
+  }
+
+  .bronze-border {
+    @apply border border-bronze/30;
+  }
+
+  .glass-panel {
+    @apply bg-patina/15 backdrop-blur-xl border border-ancient-gold/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)];
+  }
+  
+  .sanxingdui-card {
+    @apply relative overflow-hidden rounded-xl border border-ancient-gold/20 bg-patina/10 transition-all duration-300 hover:border-ancient-gold/60 active:scale-95;
+  }
+
+  .mask-button {
+    @apply relative flex items-center justify-center transition-all active:scale-90;
+    filter: drop-shadow(0 0 5px rgba(197, 160, 89, 0.3));
+  }
+
+  .safe-bottom {
+    padding-bottom: calc(160px + env(safe-area-inset-bottom, 24px));
+  }
+
+  .progress-handle {
+    box-shadow: 0 0 10px var(--color-ancient-gold);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Animations */
+@keyframes pulse-jade {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-jade {
+  animation: pulse-jade 4s infinite ease-in-out;
+}

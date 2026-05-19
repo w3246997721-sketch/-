@@ -1,0 +1,6 @@
+{
+  "name": "古蜀乐章 (Ancient Shu Melodies)",
+  "description": "A mysterious Sanxingdui-themed music player experience, blending ancient bronze aesthetics with modern audio technology.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

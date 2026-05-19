@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "theme": { "type": "string", "enum": ["bronze", "jade", "gold"] },
+        "level": { "type": "number", "description": "Archeology/Music discovery level" }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "User-created music collection",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "songIds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "ownerId"]
+    },
+    "Song": {
+      "title": "Song",
+      "description": "Metadata for a track",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "lyrics": { "type": "string" },
+        "duration": { "type": "number" }
+      }
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User's liked songs",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "songId": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual user data"
+    },
+    "/playlists/{playlistId}": {
+      "schema": "Playlist",
+      "description": "Public or private playlists"
+    },
+    "/songs/{songId}": {
+      "schema": "Song",
+      "description": "Song directory"
+    },
+    "/users/{userId}/favorites/{songId}": {
+      "schema": "Favorite",
+      "description": "User's favorite list"
+    }
+  }
+}
